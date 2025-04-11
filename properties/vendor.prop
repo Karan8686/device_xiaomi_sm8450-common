@@ -76,6 +76,7 @@ persist.vendor.camera.sensor=0
 ro.soc.manufacturer=QTI
 
 # Display
+ro.vendor.display.hwc_thermal_dimming=false
 vendor.display.comp_mask=0
 vendor.display.disable_3d_adaptive_tm=0
 vendor.display.disable_excl_rect=0
