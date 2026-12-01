@@ -24,6 +24,10 @@
     android:sharedUserId="android.uid.system">
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.GET_TASKS" />
     <uses-permission android:name="android.permission.ACCESS_SURFACE_FLINGER" />
@@ -95,6 +99,31 @@
                 android:name="com.android.settings.icon"
                 android:resource="@drawable/ic_thermal_settings" />
         </activity>
+
+        <!-- Smart Bluetooth Audio -->
+        <activity
+            android:name=".bluetooth.BluetoothAudioProfileActivity"
+            android:label="@string/bt_audio_title"
+            android:icon="@drawable/ic_bluetooth_audio"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/bt_audio_summary" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_bluetooth_audio" />
+        </activity>
+
+        <service
+            android:name=".bluetooth.BluetoothAudioProfileService"
+            android:exported="false" />
 
         <service
             android:name=".services.ThermalService"

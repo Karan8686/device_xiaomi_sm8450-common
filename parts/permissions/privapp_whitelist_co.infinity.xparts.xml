@@ -17,5 +17,6 @@
 <permissions>
     <privapp-permissions package="co.infinity.xparts">
         <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <permission name="android.permission.BLUETOOTH_PRIVILEGED"/>
     </privapp-permissions>
 </permissions>

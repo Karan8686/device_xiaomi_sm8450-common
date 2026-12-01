@@ -13,6 +13,7 @@ import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.view.Display
 import android.view.Display.HdrCapabilities
+import co.infinity.xparts.bluetooth.BluetoothAudioProfileService
 import co.infinity.xparts.data.AuxCameraUtils
 import co.infinity.xparts.data.FpGestureUtils
 import co.infinity.xparts.data.SaturationUtils
@@ -48,7 +49,7 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
     private fun handleBootCompleted(context: Context) {
         Logging.i(TAG, "Handling boot completed.")
-        // Add additional boot-completed actions if needed
+        BluetoothAudioProfileService.start(context)
     }
 
     private fun startServices(context: Context) {

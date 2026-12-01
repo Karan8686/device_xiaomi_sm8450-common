@@ -87,4 +87,41 @@
     <string name="aux_camera_summary">Hide auxiliary camera lenses from selected apps</string>
     <string name="aux_camera_enable">Enable restrictions</string>
     <string name="aux_camera_empty">No apps found</string>
+
+    <!-- Smart Bluetooth Audio -->
+    <string name="bt_audio_title">Smart Bluetooth Audio</string>
+    <string name="bt_audio_summary">Manage codec quality and preferences for connected audio devices</string>
+    <string name="bt_audio_balanced">Balanced</string>
+    <string name="bt_audio_balanced_desc">Use automatic codec preference and adaptive LDAC quality when available.</string>
+    <string name="bt_audio_quality">High Quality</string>
+    <string name="bt_audio_quality_desc">Prefer LDAC or aptX HD and supported high-resolution settings; use AAC or another supported codec as fallback.</string>
+    <string name="bt_audio_gaming">Gaming</string>
+    <string name="bt_audio_gaming_desc">Prefer aptX or SBC and a 48 kHz configuration. Actual latency depends on the connected device.</string>
+    <string name="bt_audio_stable">Stable</string>
+    <string name="bt_audio_stable_desc">Prefer LDAC connection priority or SBC and conservative audio settings.</string>
+    <string name="bt_audio_custom">Custom</string>
+    <string name="bt_audio_custom_desc">Choose a codec, sample rate, bit depth and supported LDAC quality.</string>
+    <string name="bt_audio_waiting">Connect and select a Bluetooth media audio device.</string>
+    <string name="bt_audio_negotiating">Waiting for codec negotiation.</string>
+    <string name="bt_audio_requested">Preference requested. Check the negotiated configuration below.</string>
+    <string name="bt_audio_auto">Automatic codec preference requested.</string>
+    <string name="bt_audio_unavailable">Saved configuration is unavailable; the Bluetooth stack retains a compatible configuration.</string>
+    <string name="bt_audio_error">Bluetooth audio configuration could not be read or requested.</string>
+    <string name="bt_audio_active">Active audio device</string>
+    <string name="bt_audio_negotiated">Negotiated configuration</string>
+    <string name="bt_audio_profiles">Audio profiles</string>
+    <string name="bt_audio_custom_options">Custom configuration</string>
+    <string name="bt_audio_codec">Codec</string>
+    <string name="bt_audio_rate">Sample rate</string>
+    <string name="bt_audio_bits">Bit depth</string>
+    <string name="bt_audio_ldac">LDAC quality preference</string>
+    <string name="bt_audio_automatic">Automatic</string>
+    <string name="bt_audio_unknown">Not negotiated</string>
+    <string name="bt_audio_ldac_high">High quality (up to 990 kbps)</string>
+    <string name="bt_audio_ldac_standard">Standard (up to 660 kbps)</string>
+    <string name="bt_audio_ldac_stable">Connection priority (up to 330 kbps)</string>
+    <string name="bt_audio_ldac_adaptive">Adaptive bitrate</string>
+    <string name="bt_audio_close">Cancel</string>
+    <string name="bt_audio_footer">Preferences apply to the active Classic Bluetooth A2DP device and are remembered per device. The Bluetooth stack and earbuds decide the actual codec. Changing a codec can briefly interrupt sound. LDAC quality is a requested mode, not a measured bitrate. LE Audio, calls and hardware offload are unchanged.</string>
+    <string name="bt_audio_owner">Only the device owner can change audio profiles.</string>
 </resources>
