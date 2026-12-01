@@ -124,4 +124,14 @@
     <string name="bt_audio_close">Cancel</string>
     <string name="bt_audio_footer">Preferences apply to the active Classic Bluetooth A2DP device and are remembered per device. The Bluetooth stack and earbuds decide the actual codec. Changing a codec can briefly interrupt sound. LDAC quality is a requested mode, not a measured bitrate. LE Audio, calls and hardware offload are unchanged.</string>
     <string name="bt_audio_owner">Only the device owner can change audio profiles.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charging_title">Bypass Charging</string>
+    <string name="bypass_charging_summary">Power the device directly from the charger without charging the battery</string>
+    <string name="bypass_charging_switch_title">Enable bypass charging</string>
+    <string name="bypass_charging_switch_summary">Stop charging the battery and draw power directly from the connected charger to reduce heat</string>
+    <string name="bypass_charging_status_on">Active (battery charging paused)</string>
+    <string name="bypass_charging_status_off">Inactive (normal charging)</string>
+    <string name="bypass_charging_unsupported">Bypass charging is not supported by the health HAL</string>
+    <string name="bypass_charging_footer">When enabled while plugged in, power goes directly to the device instead of the battery. If Charging Control is also enabled, its schedule or percentage limit may override this setting.</string>
 </resources>

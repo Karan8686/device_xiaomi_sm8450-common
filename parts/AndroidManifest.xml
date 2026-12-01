@@ -125,6 +125,27 @@
             android:name=".bluetooth.BluetoothAudioProfileService"
             android:exported="false" />
 
+        <!-- Bypass Charging -->
+        <activity
+            android:name=".battery.BypassChargingActivity"
+            android:label="@string/bypass_charging_title"
+            android:icon="@drawable/ic_bypass_charging"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.battery" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/bypass_charging_summary" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_bypass_charging" />
+        </activity>
+
         <service
             android:name=".services.ThermalService"
             android:permission="ThermalService" />
