@@ -83,7 +83,16 @@ internal object BluetoothAudioProfiles {
         prefs(context).edit().putInt(key(address, "forced"), codec).apply()
     }
 
-    fun codecName(c: C): String = c.extendedCodecType?.codecName ?: C.getCodecName(c.codecType)
+    fun codecName(c: C): String = c.extendedCodecType?.codecName ?: when (c.codecType) {
+        SBC -> "SBC"
+        AAC -> "AAC"
+        APTX -> "aptX"
+        APTX_HD -> "aptX HD"
+        LDAC -> "LDAC"
+        C.SOURCE_CODEC_TYPE_LC3 -> "LC3"
+        C.SOURCE_CODEC_TYPE_OPUS -> "Opus"
+        else -> "UNKNOWN CODEC(${c.codecType})"
+    }
     fun known(c: C) = c.codecType in listOf(SBC, AAC, APTX, APTX_HD, LDAC,
         C.SOURCE_CODEC_TYPE_OPUS)
 

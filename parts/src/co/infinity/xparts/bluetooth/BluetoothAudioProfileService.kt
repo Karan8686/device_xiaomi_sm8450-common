@@ -92,7 +92,9 @@ class BluetoothAudioProfileService : Service() {
             if (intent?.action == ACTION_SELECT) {
                 val address = intent.getStringExtra(EXTRA_ADDRESS)
                 val profile = runCatching { AudioProfile.valueOf(intent.getStringExtra(EXTRA_PROFILE) ?: "") }.getOrNull()
-                val device = runCatching { a2dp?.activeDevice }.getOrNull()
+                val device = runCatching {
+                    adapter?.getActiveDevices(BluetoothProfile.A2DP)?.firstOrNull()
+                }.getOrNull()
                 if (address != null && device?.address == address && profile != null) {
                     val previous = BluetoothAudioProfiles.read(this, address)
                     val choice = AudioChoice(profile,
@@ -114,7 +116,9 @@ class BluetoothAudioProfileService : Service() {
         if (destroyed) return
         try {
             val proxy = a2dp
-            val device = if (adapter?.isEnabled == true) proxy?.activeDevice else null
+            val device = if (adapter?.isEnabled == true) {
+                adapter?.getActiveDevices(BluetoothProfile.A2DP)?.firstOrNull()
+            } else null
             if (proxy == null || device == null) {
                 active = null
                 pending = false
