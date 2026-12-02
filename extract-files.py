@@ -48,6 +48,13 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # The platform provider owns A2DP hardware offload on this build. Enter its
+    # existing stream-open path before the two one-second legacy QTI probes.
+    'vendor/lib64/btaudio_offload_if.so': blob_fixup()
+        .sig_replace(
+            '48 0C 00 94 1F 04 00 31 E0 01 00 54 1F 04 00 71 81 00 00 54',
+            '11 00 00 14',
+        ),
     (
         'vendor/etc/msm_irqbalance.conf'
     ): blob_fixup()
