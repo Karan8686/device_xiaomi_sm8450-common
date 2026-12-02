@@ -125,6 +125,19 @@
     <string name="bt_audio_footer">Preferences apply to the active Classic Bluetooth A2DP device and are remembered per device. The Bluetooth stack and earbuds decide the actual codec. Changing a codec can briefly interrupt sound. LDAC quality is a requested mode, not a measured bitrate. LE Audio, calls and hardware offload are unchanged.</string>
     <string name="bt_audio_owner">Only the device owner can change audio profiles.</string>
 
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">Charge Boost</string>
+    <string name="charge_boost_summary">Raise charging thermal limits for faster wired charging</string>
+    <string name="charge_boost_switch_title">Enable charge boost</string>
+    <string name="charge_boost_switch_summary">Allow higher wired charging current while battery temperature stays below 42 °C.</string>
+    <string name="charge_boost_status_on">Active (boosted wired charging)</string>
+    <string name="charge_boost_status_hot">Paused (battery temperature above 42 °C)</string>
+    <string name="charge_boost_status_bypass">Paused (bypass charging is active)</string>
+    <string name="charge_boost_status_waiting">Enabled (waiting for wired charger)</string>
+    <string name="charge_boost_status_off">Inactive (standard charging)</string>
+    <string name="charge_boost_unsupported">Charge boost is not supported by the kernel</string>
+    <string name="charge_boost_footer">When enabled, Charge Boost lifts vendor charging thermal limits during wired charging. It automatically pauses if battery temperature reaches 42 °C and resumes once it cools to 40 °C, or if bypass charging is active.</string>
+
     <!-- Bypass Charging -->
     <string name="bypass_charging_title">Bypass Charging</string>
     <string name="bypass_charging_summary">Power the device directly from the charger without charging the battery</string>
