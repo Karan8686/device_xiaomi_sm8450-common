@@ -13,6 +13,7 @@ import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.view.Display
 import android.view.Display.HdrCapabilities
+import co.infinity.xparts.battery.BypassChargingUtils
 import co.infinity.xparts.bluetooth.BluetoothAudioProfileService
 import co.infinity.xparts.data.AuxCameraUtils
 import co.infinity.xparts.data.FpGestureUtils
@@ -60,6 +61,9 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         // Thermal Services
         ThermalUtils.getInstance(context).startService()
+
+        // Bypass Charging Service
+        BypassChargingUtils.startService(context)
 
         // Fingerprint Gestures
         if (FpGestureUtils.isAvailable(context) && FpGestureUtils.isEnabled(context)) {

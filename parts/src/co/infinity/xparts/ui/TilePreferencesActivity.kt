@@ -11,6 +11,8 @@ import android.content.ComponentName
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import co.infinity.xparts.battery.BypassChargingActivity
+import co.infinity.xparts.battery.BypassChargingTileService
 import co.infinity.xparts.ui.saturation.SaturationActivity
 import co.infinity.xparts.ui.saturation.SaturationTileService
 
@@ -28,6 +30,7 @@ class TilePreferencesActivity : Activity() {
         val className = componentName?.className
 
         val targetClass = when (className) {
+            BypassChargingTileService::class.java.name -> BypassChargingActivity::class.java
             SaturationTileService::class.java.name -> SaturationActivity::class.java
             else -> null
         }

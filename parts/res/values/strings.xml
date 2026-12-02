@@ -129,9 +129,16 @@
     <string name="bypass_charging_title">Bypass Charging</string>
     <string name="bypass_charging_summary">Power the device directly from the charger without charging the battery</string>
     <string name="bypass_charging_switch_title">Enable bypass charging</string>
-    <string name="bypass_charging_switch_summary">Stop charging the battery and draw power directly from the connected charger to reduce heat</string>
+    <string name="bypass_charging_switch_summary">Pause battery charging while wired power is connected. Bypass resumes when you reconnect and stays enabled until you turn it off.</string>
+    <string name="bypass_charging_unplugged">Connect a wired charger to enable bypass charging</string>
+    <string name="bypass_charging_failed">Couldn\u2019t change bypass charging. Check the charger and try again.</string>
     <string name="bypass_charging_status_on">Active (battery charging paused)</string>
+    <string name="bypass_charging_status_waiting">Enabled (waiting for wired charger)</string>
     <string name="bypass_charging_status_off">Inactive (normal charging)</string>
-    <string name="bypass_charging_unsupported">Bypass charging is not supported by the health HAL</string>
-    <string name="bypass_charging_footer">When enabled while plugged in, power goes directly to the device instead of the battery. If Charging Control is also enabled, its schedule or percentage limit may override this setting.</string>
+    <string name="bypass_charging_unsupported">Bypass charging is not supported by the kernel</string>
+    <string name="bypass_charging_tile_on">Active</string>
+    <string name="bypass_charging_tile_waiting">Waiting for charger</string>
+    <string name="bypass_charging_tile_off">Inactive</string>
+    <string name="bypass_charging_tile_unavailable">Unavailable</string>
+    <string name="bypass_charging_footer">When enabled while plugged into wired power, the device runs directly from the charger instead of charging the battery. If you unplug, bypass pauses safely and resumes automatically when you reconnect.</string>
 </resources>

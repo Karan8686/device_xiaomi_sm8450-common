@@ -147,6 +147,21 @@
         </activity>
 
         <service
+            android:name=".battery.BypassChargingService"
+            android:exported="false" />
+
+        <service
+            android:name=".battery.BypassChargingTileService"
+            android:label="@string/bypass_charging_title"
+            android:icon="@drawable/ic_bypass_charging"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
             android:name=".services.ThermalService"
             android:permission="ThermalService" />
 
