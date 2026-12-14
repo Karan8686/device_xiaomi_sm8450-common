@@ -168,3 +168,6 @@ on property:persist.vendor.ssr.restart_level=ALL_ENABLE
 # Disable WLAN SSR recovery
 on property:persist.vendor.ssr.restart_level=ALL_DISABLE
     write /sys/kernel/cnss/recovery 0
+
+on property:init.svc.qti_display_boot=stopped
+    setprop vendor.display.enable_perf_hint_large_comp_cycle 0
