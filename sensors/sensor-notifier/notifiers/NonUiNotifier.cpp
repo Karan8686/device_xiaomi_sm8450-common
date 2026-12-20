@@ -14,6 +14,8 @@
 #include <poll.h>
 #include <sys/ioctl.h>
 
+#include <optional>
+
 #include "SensorNotifierUtils.h"
 
 static const std::string kTouchDevice = "/dev/xiaomi-touch";
@@ -84,6 +86,7 @@ void NonUiNotifier::notify() {
         pollfds[i].events = POLLPRI;
     }
 
+    std::optional<bool> lastEnabled;
     while (mActive) {
         int rc = poll(pollfds, paths.size(), -1);
         if (rc < 0) {
@@ -95,14 +98,23 @@ void NonUiNotifier::notify() {
         for (size_t i = 0; i < paths.size(); ++i) {
             enabled = enabled || readBool(pollfds[i].fd);
         }
+        if (lastEnabled.has_value() && lastEnabled.value() == enabled) {
+            continue;
+        }
+        bool ok = false;
         if (enabled) {
-            if (!mQueue->enableSensor(mSensorHandle, 20000 /* sample period */, 0 /* latency */).isOk()) {
+            ok = mQueue->enableSensor(mSensorHandle, 20000 /* sample period */, 0 /* latency */).isOk();
+            if (!ok) {
                 LOG(ERROR) << "failed to enable sensor";
             }
         } else {
-            if (!mQueue->disableSensor(mSensorHandle).isOk()) {
+            ok = mQueue->disableSensor(mSensorHandle).isOk();
+            if (!ok) {
                 LOG(DEBUG) << "failed to disable sensor";
             }
+        }
+        if (ok) {
+            lastEnabled = enabled;
         }
     }
 }

@@ -114,10 +114,8 @@ on post-fs-data
     mkdir /mnt/vendor/persist/goodix 0770 system system
 
 on property:sys.boot_completed=1
-    chown system system /sys/class/qcom-battery/manual_bypass
-
-    # Set thermal mode to mgame
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 20
+    # Set thermal mode to normal
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 0
 
     # Dynamically set IRQ affinity for KGSL and DRM
     exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.xiaomi_sm8450.sh

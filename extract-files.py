@@ -89,10 +89,16 @@ blob_fixups: blob_fixups_user_type = {
        'vendor/etc/media_codecs_diwali_v1.xml',
        'vendor/etc/media_codecs_diwali_v2.xml',
        'vendor/etc/media_codecs_taro.xml',
-       'vendor/etc/media_codecs_ukee.xml',
     ): blob_fixup()
         .regex_replace('.+media_codecs_(google_audio|google_c2|google_telephony|vendor_audio).+\n', '')
         .regex_replace(r'(?s)(<MediaCodecs.*?>)',r'\1\n    <Include href="media_codecs_dolby_audio.xml" />'),
+    'vendor/etc/media_codecs_ukee.xml': blob_fixup()
+        .regex_replace('.+media_codecs_(google_audio|google_c2|google_telephony|vendor_audio).+\n', '')
+        .regex_replace(r'(?s)(<MediaCodecs.*?>)',r'\1\n    <Include href="media_codecs_dolby_audio.xml" />')
+        .regex_replace(
+            r'([ \t]*)<Feature name="adaptive-playback" />',
+            r'\g<0>\n\1<Feature name="dynamic-color-aspects" />',
+        ),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
         .add_needed('libhidlbase_shim.so'),
     'system_ext/lib64/libwfdnative.so': blob_fixup()
