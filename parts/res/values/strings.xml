@@ -125,18 +125,18 @@
     <string name="bt_audio_footer">Preferences apply to the active Classic Bluetooth A2DP device and are remembered per device. The Bluetooth stack and earbuds decide the actual codec. Changing a codec can briefly interrupt sound. LDAC quality is a requested mode, not a measured bitrate. LE Audio, calls and hardware offload are unchanged.</string>
     <string name="bt_audio_owner">Only the device owner can change audio profiles.</string>
 
-    <!-- Charge Boost -->
-    <string name="charge_boost_title">Charge Boost</string>
-    <string name="charge_boost_summary">Raise charging thermal limits for faster wired charging</string>
-    <string name="charge_boost_switch_title">Enable charge boost</string>
-    <string name="charge_boost_switch_summary">Allow higher wired charging current while battery temperature stays below 42 °C.</string>
-    <string name="charge_boost_status_on">Active (boosted wired charging)</string>
-    <string name="charge_boost_status_hot">Paused (battery temperature above 42 °C)</string>
-    <string name="charge_boost_status_bypass">Paused (bypass charging is active)</string>
-    <string name="charge_boost_status_waiting">Enabled (waiting for wired charger)</string>
-    <string name="charge_boost_status_off">Inactive (standard charging)</string>
-    <string name="charge_boost_unsupported">Charge boost is not supported by the kernel</string>
-    <string name="charge_boost_footer">When enabled, Charge Boost lifts vendor charging thermal limits during wired charging. It automatically pauses if battery temperature reaches 42 °C and resumes once it cools to 40 °C, or if bypass charging is active.</string>
+    <!-- Charging Speed -->
+    <string name="charging_speed_title">Charging Speed</string>
+    <string name="charging_speed_summary">Choose wired charging speed limit</string>
+    <string name="charging_speed_slow_title">Slow (~10 W)</string>
+    <string name="charging_speed_slow_summary">Lower heat and battery wear (thermal level 11)</string>
+    <string name="charging_speed_fast_title">Fast (~19 W)</string>
+    <string name="charging_speed_fast_summary">Balanced charging speed and temperature (thermal level 8)</string>
+    <string name="charging_speed_super_fast_title">Super Fast</string>
+    <string name="charging_speed_super_fast_summary">Full charging speed with no user limit (default)</string>
+    <string name="charging_speed_failed">Couldn\u2019t change charging speed. Try again.</string>
+    <string name="charging_speed_unsupported">Charging speed control is not supported by the kernel</string>
+    <string name="charging_speed_footer">Sets a user charging thermal ceiling for wired charging. System thermal protection still takes priority when the device gets warm, and bypass charging is unaffected.</string>
 
     <!-- Bypass Charging -->
     <string name="bypass_charging_title">Bypass Charging</string>

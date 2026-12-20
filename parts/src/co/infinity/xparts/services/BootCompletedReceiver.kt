@@ -14,7 +14,7 @@ import android.hardware.display.DisplayManager
 import android.view.Display
 import android.view.Display.HdrCapabilities
 import co.infinity.xparts.battery.BypassChargingUtils
-import co.infinity.xparts.battery.ChargeBoostUtils
+import co.infinity.xparts.battery.ChargingSpeedUtils
 import co.infinity.xparts.bluetooth.BluetoothAudioProfileService
 import co.infinity.xparts.data.AuxCameraUtils
 import co.infinity.xparts.data.FpGestureUtils
@@ -66,8 +66,8 @@ class BootCompletedReceiver : BroadcastReceiver() {
         // Bypass Charging Service
         BypassChargingUtils.startService(context)
 
-        // Charge Boost Service
-        ChargeBoostUtils.startService(context)
+        // Charging Speed
+        ChargingSpeedUtils.restore(context)
 
         // Fingerprint Gestures
         if (FpGestureUtils.isAvailable(context) && FpGestureUtils.isEnabled(context)) {
