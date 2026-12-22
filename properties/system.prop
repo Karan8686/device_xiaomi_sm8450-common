@@ -1,3 +1,6 @@
+# ActivityManager
+activity_manager.max_cached_processes=64
+
 # CNE
 persist.vendor.cne.feature=1
 
