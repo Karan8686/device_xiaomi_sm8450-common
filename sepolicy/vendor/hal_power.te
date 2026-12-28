@@ -1,5 +1,6 @@
 rw_dir_file(hal_power_default, proc)
 rw_dir_file(hal_power_default, sysfs_thermal)
+allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
 
 # Allow hal_power to access IThermal HAL
 allow hal_power_default hal_thermal_service:service_manager find;
