@@ -24,6 +24,7 @@ allow devicesettings_app {
   sensorservice_service
   statusbar_service
   surfaceflinger_service
+  theme_engine_service
   thermal_service
   trust_service
   voiceinteraction_service
