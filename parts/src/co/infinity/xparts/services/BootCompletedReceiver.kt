@@ -15,7 +15,6 @@ import android.view.Display
 import android.view.Display.HdrCapabilities
 import co.infinity.xparts.battery.BypassChargingUtils
 import co.infinity.xparts.battery.ChargingSpeedUtils
-import co.infinity.xparts.bluetooth.BluetoothAudioProfileService
 import co.infinity.xparts.data.AuxCameraUtils
 import co.infinity.xparts.data.FpGestureUtils
 import co.infinity.xparts.data.SaturationUtils
@@ -28,7 +27,6 @@ class BootCompletedReceiver : BroadcastReceiver() {
         
         when (intent.action) {
             Intent.ACTION_LOCKED_BOOT_COMPLETED -> handleLockedBootCompleted(context)
-            Intent.ACTION_BOOT_COMPLETED -> handleBootCompleted(context)
         }
     }
 
@@ -47,11 +45,6 @@ class BootCompletedReceiver : BroadcastReceiver() {
         } catch (e: Exception) {
             Logging.e(TAG, "Error during locked boot completed processing", e)
         }
-    }
-
-    private fun handleBootCompleted(context: Context) {
-        Logging.i(TAG, "Handling boot completed.")
-        BluetoothAudioProfileService.start(context)
     }
 
     private fun startServices(context: Context) {
