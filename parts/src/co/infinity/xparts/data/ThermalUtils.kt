@@ -90,14 +90,25 @@ class ThermalUtils private constructor(
         value = DEFAULT_VALUE
     }
 
+    private fun applyThermalProfile(config: String) {
+        if (!FileUtils.writeLine(THERMAL_SCONFIG, config)) {
+            Logging.e(TAG, "Failed to write thermal profile $config to $THERMAL_SCONFIG")
+            return
+        }
+        val active = FileUtils.readOneLine(THERMAL_SCONFIG)
+        if (active != config) {
+            Logging.e(TAG, "Thermal profile mismatch: requested $config, read $active")
+        }
+    }
+
     fun setDefaultThermalProfile() {
         Logging.d(TAG, "setDefaultThermalProfile")
-        FileUtils.writeLine(THERMAL_SCONFIG, THERMAL_STATE_DEFAULT)
+        applyThermalProfile(THERMAL_STATE_DEFAULT)
     }
 
     fun setIdleProfile() {
         Logging.d(TAG, "setIdleProfile")
-        FileUtils.writeLine(THERMAL_SCONFIG, ThermalState.DEFAULT.config)
+        applyThermalProfile(ThermalState.DEFAULT.config)
     }
 
     fun setThermalProfile(packageName: String) {
@@ -107,7 +118,7 @@ class ThermalUtils private constructor(
         }
         val state = getStateForPackage(packageName)
         Logging.d(TAG, "setThermalProfile: $packageName -> $state")
-        FileUtils.writeLine(THERMAL_SCONFIG, state.config)
+        applyThermalProfile(state.config)
     }
 
     private fun getDefaultStateForPackage(packageName: String): ThermalState {

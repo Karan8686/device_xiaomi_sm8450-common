@@ -8,7 +8,6 @@
 package co.infinity.xparts.utils
 
 import java.io.File
-import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
 
@@ -23,9 +22,6 @@ object FileUtils {
                 writer.write(value.toByteArray())
             }
             true
-        } catch (e: FileNotFoundException) {
-            Logging.e("FileUtils", "File not found: $fileName")
-            false
         } catch (e: IOException) {
             Logging.e("FileUtils", "Error writing to $fileName", e)
             false
