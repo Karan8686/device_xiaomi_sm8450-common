@@ -117,9 +117,6 @@ on post-fs-data
     mkdir /mnt/vendor/persist/goodix 0770 system system
 
 on property:sys.boot_completed=1
-    # Set thermal mode to mgame. mi_thermald only reacts to writes made after it starts.
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 20
-
     # Set GPU idle timer to 80 ms for faster slumber
     write /sys/class/kgsl/kgsl-3d0/idle_timer 80
 
