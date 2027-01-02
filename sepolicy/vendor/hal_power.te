@@ -7,3 +7,19 @@ hal_client_domain(hal_power_default, hal_thermal)
 
 # Allow hal_power to access IStats service
 allow hal_power_default fwk_stats_service:service_manager find;
+
+# Allow hal_power to hold CPU DMA latency requests
+allow hal_power_default vendor_latency_device:chr_file rw_file_perms;
+
+# ADPF: allow hal_power to apply per-thread uclamp to hint session threads
+typeattribute hal_power_default mlstrustedsubject;
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default appdomain:process { getsched setsched };
+allow hal_power_default { hal_graphics_composer_default surfaceflinger system_server }:process { getsched setsched };
+allow hal_power_default proc_stat:file r_file_perms;
+
+# Allow hal_power to load a pushed /data/vendor/etc/powerhint.json for tuning
+userdebug_or_eng(`
+  allow hal_power_default vendor_data_file:dir search;
+  allow hal_power_default vendor_data_file:file r_file_perms;
+')
