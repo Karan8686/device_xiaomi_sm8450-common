@@ -107,8 +107,8 @@ on post-fs-data
     chmod 0664 /sys/class/thermal/thermal_message/flash_state
     chown cameraserver cameraserver /sys/class/thermal/thermal_message/flash_state
 
-    # Start in the normal profile before per-app overrides.
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 0
+    # Start in the mgame profile before per-app overrides.
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 20
 
     mkdir /vendor/data/tombstones 0771 system system
     # Enable WLAN cold boot calibration
